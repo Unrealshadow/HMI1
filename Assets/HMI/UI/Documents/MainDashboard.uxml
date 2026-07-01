@@ -1,0 +1,257 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/HMI/UI/Styles/DashboardStyles.uss" />
+    <ui:VisualElement class="root-container">
+        <!-- TOP HEADER BAR -->
+        <ui:VisualElement class="header-bar">
+            <ui:Label text="Hi, Rosen" name="UserNameLabel" class="header-text" />
+            <ui:Label text="12:00" class="header-text" style="align-self: center;" />
+            <!-- Placeholder status symbols and Language Toggle -->
+            <ui:VisualElement style="flex-direction: row; align-items: center;">
+                <!-- Language Toggle Button -->
+                <ui:Button name="BtnLanguage" text="EN / 中" class="lang-button" />
+                
+                <!-- Status Icons Placeholders -->
+                <ui:Label text="📶  📶  " class="header-text" style="margin-left: 15px;" />
+                
+                <!-- Dynamic Battery Status Widget -->
+                <ui:VisualElement style="flex-direction: row; align-items: center; margin-left: 5px;">
+                    <!-- Percentage text, dynamically bound -->
+                    <ui:Label text="100%" name="BatteryText" class="header-text" style="margin-right: 6px; font-size: 14px;" />
+                    
+                    <!-- Battery Outer Shell -->
+                    <ui:VisualElement style="width: 26px; height: 14px; border-width: 1px; border-color: #1a1a1a; border-radius: 3px; padding: 1px; flex-direction: row; align-items: center;">
+                        <!-- Dynamic Battery Fill Bar -->
+                        <ui:VisualElement name="BatteryFill" style="height: 100%; width: 100%; background-color: #2ecc71; border-radius: 1px;" />
+                    </ui:VisualElement>
+                    
+                    <!-- Battery Positive Terminal Tip -->
+                    <ui:VisualElement style="width: 2px; height: 6px; background-color: #1a1a1a; border-radius: 0 1px 1px 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- MIDDLE CONTENT ROW (Holds columns horizontally) -->
+        <ui:VisualElement class="main-content-area">
+            <!-- LEFT PANEL: Static menu sidebar -->
+            <ui:VisualElement class="left-panel">
+                <ui:VisualElement class="menu-container">
+                    <ui:Button name="BtnControl" class="menu-button menu-button-active">
+                        <ui:VisualElement class="menu-button-icon" />
+                        <ui:Label text="Control" class="menu-button-text" />
+                    </ui:Button>
+                    <ui:Button name="BtnSetting" class="menu-button">
+                        <ui:VisualElement class="menu-button-icon" />
+                        <ui:Label text="Setting" class="menu-button-text" />
+                    </ui:Button>
+                    <ui:Button name="BtnLight" class="menu-button">
+                        <ui:VisualElement class="menu-button-icon" />
+                        <ui:Label text="Light" class="menu-button-text" />
+                    </ui:Button>
+                    <ui:Button name="BtnDrive" class="menu-button">
+                        <ui:VisualElement class="menu-button-icon" />
+                        <ui:Label text="Drive" class="menu-button-text" />
+                    </ui:Button>
+                    <ui:Button name="BtnADAS" class="menu-button">
+                        <ui:VisualElement class="menu-button-icon" />
+                        <ui:Label text="ADAS" class="menu-button-text" />
+                    </ui:Button>
+                    <ui:Button name="BtnSecurity" class="menu-button">
+                        <ui:VisualElement class="menu-button-icon" />
+                        <ui:Label text="Security" class="menu-button-text" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- VIEWPORT ROUTER: Container that swaps active pages -->
+            <ui:VisualElement name="ScreenViewport" style="flex-grow: 1; height: 100%; flex-direction: row; margin-left: 20px;">
+                
+                <!-- SCREEN 1: CONTROL VIEW (Default view showing car telemetry) -->
+                <ui:VisualElement name="ViewControl" style="flex-grow: 1; height: 100%; flex-direction: row; display: flex;">
+                    <ui:VisualElement class="center-panel">
+                        <!-- Drive Mode Pill Selector -->
+                        <ui:VisualElement class="mode-selector">
+                            <ui:Button name="BtnModeNor" text="Nor" class="mode-item mode-item-active" />
+                            <ui:Button name="BtnModeEco" text="Eco" class="mode-item" />
+                            <ui:Button name="BtnModeSpo" text="Spo" class="mode-item" />
+                            <ui:Button name="BtnModeCus" text="Cus" class="mode-item" />
+                        </ui:VisualElement>
+
+                        <!-- Floating HUD Speedometer -->
+                        <ui:VisualElement class="hud-container">
+                            <ui:Label text="0" name="SpeedLabel" class="speed-readout" />
+                            <ui:Label text="km/h" class="speed-unit-text" />
+                        </ui:VisualElement>
+
+                        <!-- Gear Shift Display -->
+                        <ui:VisualElement class="gear-container" style="margin-bottom: 20px;">
+                            <ui:Label text="P R N D" name="GearLabel" class="gear-label" style="letter-spacing: 12px; color: #1a1a1a;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="right-panel">
+                        <!-- Floating Normal Mode Tooltip Card -->
+                        <ui:VisualElement class="tooltip-card">
+                            <ui:Label text="Switch to normal mode." class="tooltip-text" />
+                            <ui:VisualElement class="tooltip-icon">
+                                <ui:Label text="📦" style="font-size: 14px; -unity-font-style: bold;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- SCREEN 2: SETTINGS VIEW -->
+                <ui:VisualElement name="ViewSetting" style="flex-grow: 1; height: 100%; flex-direction: column; display: none; padding: 20px;">
+                    <ui:VisualElement class="dashboard-card" style="flex-grow: 1;">
+                        <ui:Label text="SYSTEM SETTINGS" class="header-title" />
+                        
+                        <!-- Setting Slider 1: Brightness -->
+                        <ui:VisualElement style="margin: 20px 0;">
+                            <ui:Label text="Display Brightness" style="font-size: 14px; font-weight: bold;" />
+                            <ui:SliderInt name="SliderBrightness" low-value="10" high-value="100" value="80" style="margin-top: 10px;" />
+                        </ui:VisualElement>
+
+                        <!-- Setting Slider 2: Audio Volume -->
+                        <ui:VisualElement style="margin: 20px 0;">
+                            <ui:Label text="System Volume" style="font-size: 14px; font-weight: bold;" />
+                            <ui:SliderInt name="SliderVolume" low-value="0" high-value="10" value="7" style="margin-top: 10px;" />
+                        </ui:VisualElement>
+                        
+                        <!-- Toggle Option: Lane Assist -->
+                        <ui:VisualElement class="widget-row" style="margin: 20px 0;">
+                            <ui:Label text="Lane Keep Assist" style="font-size: 14px; font-weight: bold;" />
+                            <ui:Toggle name="ToggleLaneAssist" value="true" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- SCREEN 3: LIGHTS VIEW -->
+                <ui:VisualElement name="ViewLight" style="flex-grow: 1; height: 100%; flex-direction: column; display: none; padding: 20px;">
+                    <ui:VisualElement class="dashboard-card" style="flex-grow: 1;">
+                        <ui:Label text="LIGHTING CONTROL" class="header-title" />
+                        
+                        <!-- Toggle Button Row: Cabin Dome Lights -->
+                        <ui:VisualElement class="widget-row" style="margin: 20px 0;">
+                            <ui:Label text="Cabin Dome Light" style="font-size: 14px; font-weight: bold;" />
+                            <ui:Button name="BtnDomeLight" text="AUTO" class="lang-button" style="width: 100px;" />
+                        </ui:VisualElement>
+
+                        <!-- Segmented Headlights Mode selector -->
+                        <ui:VisualElement style="margin: 20px 0;">
+                            <ui:Label text="Headlights Mode" style="font-size: 14px; font-weight: bold; margin-bottom: 10px;" />
+                            <ui:VisualElement class="mode-selector" style="align-self: flex-start;">
+                                <ui:Button name="BtnLightAuto" text="Auto" class="mode-item mode-item-active" />
+                                <ui:Button name="BtnLightOn" text="On" class="mode-item" />
+                                <ui:Button name="BtnLightOff" text="Off" class="mode-item" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Ambient Color picker buttons -->
+                        <ui:VisualElement style="margin: 20px 0;">
+                            <ui:Label text="Ambient Light Color" style="font-size: 14px; font-weight: bold; margin-bottom: 10px;" />
+                            <ui:VisualElement style="flex-direction: row;">
+                                <ui:Button name="BtnAmbientCyan" class="indicator-dot indicator-active" style="background-color: #66fcf1; margin-right: 15px; width: 30px; height: 30px; border-radius: 15px; border-width: 0; padding: 0;" />
+                                <ui:Button name="BtnAmbientRed" class="indicator-dot" style="background-color: #e74c3c; margin-right: 15px; width: 30px; height: 30px; border-radius: 15px; border-width: 0; padding: 0;" />
+                                <ui:Button name="BtnAmbientGreen" class="indicator-dot" style="background-color: #2ecc71; margin-right: 15px; width: 30px; height: 30px; border-radius: 15px; border-width: 0; padding: 0;" />
+                                <ui:Button name="BtnAmbientPurple" class="indicator-dot" style="background-color: #9b59b6; margin-right: 15px; width: 30px; height: 30px; border-radius: 15px; border-width: 0; padding: 0;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- SCREEN 4: DRIVE VIEW -->
+                <ui:VisualElement name="ViewDrive" style="flex-grow: 1; height: 100%; flex-direction: column; display: none; padding: 20px;">
+                    <ui:VisualElement class="dashboard-card" style="flex-grow: 1;">
+                        <ui:Label text="DRIVING CONFIGURATION" class="header-title" />
+                        
+                        <!-- Segmented Regenerative Braking Selector -->
+                        <ui:VisualElement style="margin: 20px 0;">
+                            <ui:Label text="Regenerative Braking" style="font-size: 14px; font-weight: bold; margin-bottom: 10px;" />
+                            <ui:VisualElement class="mode-selector" style="align-self: flex-start;">
+                                <ui:Button name="BtnRegenLow" text="Low" class="mode-item mode-item-active" />
+                                <ui:Button name="BtnRegenMed" text="Medium" class="mode-item" />
+                                <ui:Button name="BtnRegenHigh" text="High" class="mode-item" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Segmented Steering Feel Selector -->
+                        <ui:VisualElement style="margin: 20px 0;">
+                            <ui:Label text="Steering Feel" style="font-size: 14px; font-weight: bold; margin-bottom: 10px;" />
+                            <ui:VisualElement class="mode-selector" style="align-self: flex-start;">
+                                <ui:Button name="BtnSteerComfort" text="Comfort" class="mode-item mode-item-active" />
+                                <ui:Button name="BtnSteerStandard" text="Standard" class="mode-item" />
+                                <ui:Button name="BtnSteerSport" text="Sport" class="mode-item" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- SCREEN 5: ADAS VIEW -->
+                <ui:VisualElement name="ViewADAS" style="flex-grow: 1; height: 100%; flex-direction: column; display: none; padding: 20px;">
+                    <ui:VisualElement class="dashboard-card" style="flex-grow: 1;">
+                        <ui:Label text="ADAS SYSTEM" class="header-title" />
+                        
+                        <!-- Segmented Collision Warning Selector -->
+                        <ui:VisualElement style="margin: 20px 0;">
+                            <ui:Label text="Collision Warning" style="font-size: 14px; font-weight: bold; margin-bottom: 10px;" />
+                            <ui:VisualElement class="mode-selector" style="align-self: flex-start;">
+                                <ui:Button name="BtnColLow" text="Low" class="mode-item mode-item-active" />
+                                <ui:Button name="BtnColMed" text="Medium" class="mode-item" />
+                                <ui:Button name="BtnColHigh" text="High" class="mode-item" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Toggle 1: Auto Lane Change -->
+                        <ui:VisualElement class="widget-row" style="margin: 20px 0;">
+                            <ui:Label text="Auto Lane Change" style="font-size: 14px; font-weight: bold;" />
+                            <ui:Toggle name="ToggleLaneChange" value="false" />
+                        </ui:VisualElement>
+
+                        <!-- Toggle 2: Blind Spot Monitor -->
+                        <ui:VisualElement class="widget-row" style="margin: 20px 0;">
+                            <ui:Label text="Blind Spot Monitor" style="font-size: 14px; font-weight: bold;" />
+                            <ui:Toggle name="ToggleBlindSpot" value="true" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- SCREEN 6: SECURITY VIEW -->
+                <ui:VisualElement name="ViewSecurity" style="flex-grow: 1; height: 100%; flex-direction: column; display: none; padding: 20px;">
+                    <ui:VisualElement class="dashboard-card" style="flex-grow: 1;">
+                        <ui:Label text="SECURITY &amp; SAFETY" class="header-title" />
+                        
+                        <!-- Toggle 1: Sentry Mode -->
+                        <ui:VisualElement class="widget-row" style="margin: 20px 0;">
+                            <ui:Label text="Sentry Mode" style="font-size: 14px; font-weight: bold;" />
+                            <ui:Toggle name="ToggleSentry" value="false" />
+                        </ui:VisualElement>
+
+                        <!-- Toggle 2: Speed Limit Warning -->
+                        <ui:VisualElement class="widget-row" style="margin: 20px 0;">
+                            <ui:Label text="Speed Limit Warning" style="font-size: 14px; font-weight: bold;" />
+                            <ui:Toggle name="ToggleSpeedAlert" value="true" />
+                        </ui:VisualElement>
+
+                        <!-- Button Option: Valet Mode Toggle -->
+                        <ui:VisualElement class="widget-row" style="margin: 20px 0;">
+                            <ui:Label text="Valet Mode" style="font-size: 14px; font-weight: bold;" />
+                            <ui:Button name="BtnValetMode" text="OFF" class="lang-button" style="width: 100px;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- BOTTOM NAVIGATION DOCK -->
+        <ui:VisualElement class="bottom-dock">
+            <ui:Button name="BtnDockCar" text="🚗" class="dock-button" />
+            <ui:Button name="BtnDockSteer" text="☸" class="dock-button" />
+            <ui:Button name="BtnDockTemp" text="❄" class="dock-button" />
+            <ui:Button name="BtnDockMusic" text="🎵" class="dock-button" />
+            <ui:Button name="BtnDockSound" text="🔊" class="dock-button" />
+        </ui:VisualElement>
+
+        <!-- FULL-SCREEN BRIGHTNESS DIMMER OVERLAY (Click-through) -->
+        <ui:VisualElement name="BrightnessDimmer" picking-mode="Ignore" style="position: absolute; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0);" />
+    </ui:VisualElement>
+</ui:UXML>

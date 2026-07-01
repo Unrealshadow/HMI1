@@ -1,0 +1,296 @@
+/* Root UI Container representing the HMI background screen */
+.root-container {
+    width: 100%;
+    height: 100%;
+    /* Gradient background mapped to our generated flat texture */
+    background-image: url("project://database/Assets/HMI/Art/Textures/dashboard_bg_gradient.png");
+    font-family: 'Roboto', 'Inter', sans-serif;
+    /* Clean dark gray text for light theme contrast */
+    color: #2c2e35;
+    flex-direction: column; /* Changed to column to stack Header vertically */
+    padding: 20px;
+    justify-content: space-between;
+}
+
+/* Header bar container */
+.header-bar {
+    width: 100%;
+    height: 50px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Default styling for header texts to ensure dark color on light background */
+.header-text {
+    font-size: 16px;
+    color: #1a1a1a;
+    font-weight: bold;
+}
+
+/* Container holding the columns horizontally in the middle */
+.main-content-area {
+    flex-direction: row;
+    flex-grow: 1; /* Fills remaining vertical space */
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Column Panel Layouts */
+.left-panel {
+    width: 25%;
+    height: 100%;
+    flex-direction: column;
+    padding: 20px;
+    justify-content: flex-start;
+}
+
+.center-panel {
+    width: 50%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.right-panel {
+    width: 25%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-end; /* Push elements to the bottom-right */
+    align-items: flex-end;
+    padding: 20px;
+}
+
+/* MENU SIDEBAR STYLES */
+.menu-container {
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* Base Inactive Button State */
+.menu-button {
+    flex-direction: row;
+    align-items: center;
+    background-color: transparent;
+    border-width: 0;
+    padding: 14px 20px;
+    margin: 6px 0;
+    border-radius: 12px;
+    width: 100%;
+    transition: scale 0.15s ease, background-color 0.15s ease;
+}
+
+/* Text inside inactive menu button (Normal state) */
+.menu-button-text {
+    font-size: 16px;
+    color: #7a7a85; /* Soft gray */
+    font-weight: bold;
+    margin-left: 12px;
+}
+
+/* Base Inactive Menu Icon (Normal state) */
+.menu-button-icon {
+    width: 20px;
+    height: 20px;
+    -unity-background-image-tint-color: #7a7a85; /* Soft gray */
+}
+
+/* Hover effects: simple scale and light background highlights */
+.menu-button:hover {
+    scale: 1.05;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Focus overrides: Prevents clicked/focused buttons from keeping the hover styling */
+.menu-button:focus {
+    background-color: transparent;
+    border-width: 0;
+    scale: 1.0;
+}
+
+
+/* Active Button State (White Card highlight) */
+.menu-button-active, .menu-button-active:focus {
+    background-color: #ffffff;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Enforce dark colors for active button (even when focused) */
+.menu-button-active .menu-button-text, .menu-button-active:focus .menu-button-text {
+    color: #1a1a1a;
+}
+
+.menu-button-active .menu-button-icon, .menu-button-active:focus .menu-button-icon {
+    -unity-background-image-tint-color: #1a1a1a;
+}
+
+/* CENTER DASHBOARD / HUD STYLES */
+.hud-container {
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    margin-top: 40px;
+}
+
+.speed-readout {
+    font-size: 96px;
+    color: #1a1a1a;
+    font-weight: bold;
+    -unity-font-style: bold;
+    letter-spacing: -2px;
+}
+
+.speed-unit-text {
+    font-size: 14px;
+    color: #7a7a85;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: -10px;
+    letter-spacing: 1px;
+}
+
+/* Drive Mode Selector Pill */
+.mode-selector {
+    flex-direction: row;
+    background-color: rgba(255, 255, 255, 0.45);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    padding: 4px;
+    align-self: flex-end; /* Top-right alignment inside center column */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.mode-item {
+    padding: 8px 18px;
+    font-size: 14px;
+    color: #7a7a85;
+    font-weight: bold;
+    border-radius: 16px;
+    background-color: transparent;
+    border-width: 0;
+    transition: all 0.2s ease;
+}
+
+.indicator-active {
+    border-width: 3px;
+    border-color: #1a1a1a; /* Premium thick selection ring */
+    scale: 1.1;
+}
+
+.mode-item-active {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* BOTTOM NAVIGATION DOCK STYLES */
+.bottom-dock {
+    flex-direction: row;
+    background-color: rgba(255, 255, 255, 0.45);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.05);
+    border-radius: 20px 20px 0 0; /* Rounded top edges like a glass tray */
+    padding: 10px 40px;
+    width: 60%;
+    align-self: center;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+    height: 70px;
+}
+
+.dock-button {
+    font-size: 20px;
+    color: #2c2e35;
+    background-color: transparent;
+    border-width: 0;
+    padding: 8px 16px;
+    border-radius: 10px;
+    transition: scale 0.15s ease, background-color 0.15s ease;
+}
+
+.dock-button:hover {
+    scale: 1.1;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* RIGHT PANEL TOOLTIP WIDGET */
+.tooltip-card {
+    flex-direction: row;
+    align-items: center;
+    background-color: #ffffff;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 12px 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px; /* Keeps spacing from the dock */
+}
+
+.tooltip-text {
+    font-size: 14px;
+    color: #1a1a1a;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.tooltip-icon {
+    width: 24px;
+    height: 24px;
+    background-color: #f0f0f5;
+    border-radius: 6px;
+    /* Unicode box placeholder visual */
+    justify-content: center;
+    align-items: center;
+}
+
+/* PROGRESS BAR & BATTERY STYLES */
+.progress-bar-container {
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0.08);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    /* Premium visual green matching clean electric vehicle energy */
+    background-color: #2ecc71; 
+    border-radius: 5px;
+    transition: width 0.15s ease-out;
+}
+
+
+/* LANGUAGE TOGGLE BUTTON STYLES */
+.lang-button {
+    background-color: rgba(255, 255, 255, 0.55);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #1a1a1a;
+    font-weight: bold;
+    transition: scale 0.15s ease, background-color 0.15s ease;
+}
+
+.lang-button:hover {
+    scale: 1.05;
+    background-color: #ffffff;
+}
+
+.lang-button:focus {
+    background-color: rgba(255, 255, 255, 0.55);
+    border-width: 1px;
+}
